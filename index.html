@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jam Dinding Pink Floral</title>
+    <style>
+        body {
+            background-color: #ffe4e1; /* Misty Rose */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .clock-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            background: white;
+            border: 15px solid #ffb6c1; /* Light Pink border */
+            border-radius: 50%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Motif Bunga Sederhana menggunakan Background Image */
+            background-image: 
+                radial-gradient(circle at 50% 50%, transparent 70%, rgba(255, 182, 193, 0.2) 75%),
+                url('https://www.transparenttextures.com/patterns/floral-paper.png');
+        }
+
+        .digital-clock {
+            font-size: 3rem;
+            color: #d87093; /* Pale Violet Red */
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+            z-index: 2;
+        }
+
+        .decoration {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.6;
+        }
+
+        /* Menaruh dekorasi bunga di pinggir */
+        .flower1 { top: 20px; left: 50%; transform: translateX(-50%); }
+        .flower2 { bottom: 20px; left: 50%; transform: translateX(-50%); }
+        .flower3 { left: 20px; top: 50%; transform: translateY(-50%); }
+        .flower4 { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="decoration flower1">🌸</div>
+        <div class="decoration flower2">🌸</div>
+        <div class="decoration flower3">🌺</div>
+        <div class="decoration flower4">🌺</div>
+        
+        <div class="digital-clock" id="clock">00:00:00</div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            document.getElementById('clock').textContent = `${hours}:${minutes}:${seconds}`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock(); // Jalankan langsung saat load
+    </script>
+</body>
+</html>
